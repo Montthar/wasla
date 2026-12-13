@@ -19,6 +19,10 @@ android {
     versionCode = 1
     versionName = "1.0"
 
+    if (!file("google-services.json").exists()) {
+      resValue("string", "default_web_client_id", "")
+    }
+
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
   }
 

@@ -57,6 +57,10 @@ fun attemptAutoSignIn(
       onUnauthenticated()
       return
     }
+  if (clientId.isBlank()) {
+    onUnauthenticated()
+    return
+  }
   val googleIdOption =
     GetGoogleIdOption.Builder()
       .setFilterByAuthorizedAccounts(true)
@@ -103,6 +107,10 @@ fun onGoogleSignInClicked(
       onAuthError("إعدادات تسجيل الدخول عبر Google غير مكتملة")
       return
     }
+  if (clientId.isBlank()) {
+    onAuthError("إعدادات تسجيل الدخول عبر Google غير مكتملة")
+    return
+  }
   val signInOption = GetSignInWithGoogleOption.Builder(serverClientId = clientId).build()
   val request = GetCredentialRequest.Builder().addCredentialOption(signInOption).build()
   scope.launch {
