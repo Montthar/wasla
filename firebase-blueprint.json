@@ -1,0 +1,255 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private authenticated Wasla user profile and preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID of the owner." },
+        "displayName": { "type": "string", "description": "Display name shown in Wasla." },
+        "waslaId": { "type": "string", "description": "Unique shareable Wasla ID (WSL-XXXXXX), rotated every 30 days without repeating." },
+        "waslaIdUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp of the last Wasla ID assignment or 30-day rotation." },
+        "previousWaslaIds": { "type": "array", "description": "History of previously assigned Wasla IDs to prevent reuse." },
+        "themeMode": {
+          "type": "string",
+          "enum": ["LIGHT", "DARK", "GREEN", "FOREST_DARK", "ROYAL_VIOLET", "CYBER_NEON", "SUNSET_CORAL", "GOLD_SAND", "CRIMSON_NIGHT", "OCEAN_BREEZE"],
+          "description": "Selected Wasla UI theme."
+        },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["userId", "displayName", "waslaId", "waslaIdUpdatedAt", "previousWaslaIds", "themeMode", "avatarColorIndex", "createdAt", "updatedAt"]
+    },
+    "UserCard": {
+      "title": "UserCard",
+      "description": "Live public non-PII card keyed by UID so friends always see the peer's current rotated Wasla ID.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "waslaId": { "type": "string", "description": "Current active Wasla ID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "waslaIdUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "waslaId", "displayName", "avatarColorIndex", "waslaIdUpdatedAt", "createdAt", "updatedAt"]
+    },
+    "WaslaDirectoryEntry": {
+      "title": "WaslaDirectoryEntry",
+      "description": "Publicly searchable Wasla ID and name directory entry without PII.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner Firebase Auth UID." },
+        "waslaId": { "type": "string", "description": "Unique Wasla ID matching document ID." },
+        "displayName": { "type": "string", "description": "Public display name." },
+        "searchableName": { "type": "string", "description": "Normalized lowercase display name." },
+        "searchTokens": { "type": "array", "description": "Bounded search tokens." },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "waslaIdUpdatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["uid", "waslaId", "displayName", "searchableName", "searchTokens", "avatarColorIndex", "waslaIdUpdatedAt", "createdAt", "updatedAt"]
+    },
+    "FriendRecord": {
+      "title": "FriendRecord",
+      "description": "A saved Wasla friend under the user's private friends subcollection with optional custom alias.",
+      "type": "object",
+      "properties": {
+        "friendUid": { "type": "string", "description": "Friend's Firebase Auth UID." },
+        "friendWaslaId": { "type": "string", "description": "Friend's last known Wasla ID." },
+        "friendName": { "type": "string", "description": "Friend's public display name." },
+        "customAlias": { "type": "string", "description": "User-assigned custom nickname." },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "chatId": { "type": "string", "description": "Deterministic 1-on-1 chat room ID." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["friendUid", "friendWaslaId", "friendName", "customAlias", "avatarColorIndex", "chatId", "createdAt", "updatedAt"]
+    },
+    "WaslaBot": {
+      "title": "WaslaBot",
+      "description": "AI-created bot published to the Wasla Bots Search directory, with an ID ending in 'بوت وصلة'.",
+      "type": "object",
+      "properties": {
+        "creatorUid": { "type": "string", "description": "Creator Firebase Auth UID." },
+        "creatorName": { "type": "string", "description": "Creator display name." },
+        "botName": { "type": "string", "description": "Bot display name." },
+        "botWaslaId": { "type": "string", "description": "Unique Bot ID ending with 'بوت وصلة'." },
+        "category": { "type": "string", "description": "Bot category." },
+        "shortBio": { "type": "string", "description": "Short description shown in bot search." },
+        "systemPrompt": { "type": "string", "description": "AI persona instructions generated by وصلة AI." },
+        "welcomeMessage": { "type": "string", "description": "Opening greeting from the bot." },
+        "starterPrompts": { "type": "array", "description": "Suggested starter prompts." },
+        "searchTokens": { "type": "array", "description": "Bounded search tokens for Bots Search." },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["creatorUid", "creatorName", "botName", "botWaslaId", "category", "shortBio", "systemPrompt", "welcomeMessage", "starterPrompts", "searchTokens", "avatarColorIndex", "createdAt", "updatedAt"]
+    },
+    "SavedWaslaBot": {
+      "title": "SavedWaslaBot",
+      "description": "Bot saved by the user to their Home screen.",
+      "type": "object",
+      "properties": {
+        "botId": { "type": "string", "description": "Document ID in /wasla_bots." },
+        "botName": { "type": "string", "description": "Bot display name." },
+        "botWaslaId": { "type": "string", "description": "Bot ID ending with 'بوت وصلة'." },
+        "category": { "type": "string", "description": "Bot category." },
+        "shortBio": { "type": "string", "description": "Short bio." },
+        "systemPrompt": { "type": "string", "description": "AI system prompt." },
+        "welcomeMessage": { "type": "string", "description": "Welcome message." },
+        "starterPrompts": { "type": "array", "description": "Suggested starter prompts." },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["botId", "botName", "botWaslaId", "category", "shortBio", "systemPrompt", "welcomeMessage", "starterPrompts", "avatarColorIndex", "createdAt", "updatedAt"]
+    },
+    "OnlineChat": {
+      "title": "OnlineChat",
+      "description": "1-on-1 cloud chat room between two Wasla users.",
+      "type": "object",
+      "properties": {
+        "participantIds": { "type": "array", "description": "Two participant UIDs." },
+        "userAId": { "type": "string", "description": "First participant UID." },
+        "userBId": { "type": "string", "description": "Second participant UID." },
+        "userAName": { "type": "string", "description": "First participant display name." },
+        "userBName": { "type": "string", "description": "Second participant display name." },
+        "lastMessage": { "type": "string", "description": "Latest message preview." },
+        "lastSenderId": { "type": "string", "description": "UID of latest message sender." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["participantIds", "userAId", "userBId", "userAName", "userBName", "lastMessage", "lastSenderId", "createdAt", "updatedAt"]
+    },
+    "OnlineMessage": {
+      "title": "OnlineMessage",
+      "description": "A single message inside a Wasla cloud chat room (text, photo, file, or voice note).",
+      "type": "object",
+      "properties": {
+        "senderId": { "type": "string", "description": "Sender Firebase Auth UID." },
+        "senderName": { "type": "string", "description": "Sender display name." },
+        "text": { "type": "string", "description": "Message body or optional caption." },
+        "messageType": { "type": "string", "enum": ["TEXT", "IMAGE", "FILE", "VOICE"], "description": "Message payload type." },
+        "imageBase64": { "type": "string", "description": "Compressed JPEG image encoded in Base64." },
+        "mediaBase64": { "type": "string", "description": "File or voice audio payload encoded in Base64." },
+        "fileName": { "type": "string", "description": "Original attachment filename." },
+        "fileMimeType": { "type": "string", "description": "MIME type of the attachment or voice note." },
+        "fileSizeBytes": { "type": "integer", "description": "Raw payload byte size." },
+        "audioDurationMs": { "type": "integer", "description": "Voice note duration in milliseconds." },
+        "participantIds": { "type": "array", "description": "Denormalized participant UIDs." },
+        "replyToId": { "type": "string", "description": "Optional referenced message ID." },
+        "replyToSender": { "type": "string", "description": "Optional referenced sender display name." },
+        "replyToText": { "type": "string", "description": "Optional quoted message snippet." },
+        "reactions": { "type": "object", "description": "Map of UID to reaction emoji." },
+        "hiddenFor": { "type": "array", "description": "UIDs who hid this message." },
+        "deletedForEveryone": { "type": "boolean", "description": "Tombstone flag." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["senderId", "senderName", "text", "messageType", "imageBase64", "mediaBase64", "fileName", "fileMimeType", "fileSizeBytes", "audioDurationMs", "participantIds", "replyToId", "replyToSender", "replyToText", "reactions", "hiddenFor", "deletedForEveryone", "createdAt"]
+    },
+    "WaslaStatus": {
+      "title": "WaslaStatus",
+      "description": "24-hour WhatsApp-style status update shared with the user's contacts.",
+      "type": "object",
+      "properties": {
+        "authorUid": { "type": "string", "description": "Author Firebase Auth UID." },
+        "authorName": { "type": "string", "description": "Author display name." },
+        "authorWaslaId": { "type": "string", "description": "Author Wasla ID." },
+        "avatarColorIndex": { "type": "integer", "description": "Palette color index (0..5)." },
+        "statusType": { "type": "string", "enum": ["TEXT", "IMAGE"], "description": "Text card or photo status." },
+        "text": { "type": "string", "description": "Status text or image caption." },
+        "imageBase64": { "type": "string", "description": "Compressed photo status encoded in Base64." },
+        "backgroundColorIndex": { "type": "integer", "description": "Gradient background index (0..5)." },
+        "allowedUids": { "type": "array", "description": "UIDs permitted to view this status (author and friends)." },
+        "viewedBy": { "type": "array", "description": "UIDs who have viewed this status." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["authorUid", "authorName", "authorWaslaId", "avatarColorIndex", "statusType", "text", "imageBase64", "backgroundColorIndex", "allowedUids", "viewedBy", "createdAt"]
+    },
+    "WaslaCall": {
+      "title": "WaslaCall",
+      "description": "WebRTC voice/video call signaling session between two Wasla users.",
+      "type": "object",
+      "properties": {
+        "callerUid": { "type": "string", "description": "Caller Firebase Auth UID." },
+        "callerName": { "type": "string", "description": "Caller display name." },
+        "callerWaslaId": { "type": "string", "description": "Caller Wasla ID." },
+        "calleeUid": { "type": "string", "description": "Callee Firebase Auth UID." },
+        "calleeName": { "type": "string", "description": "Callee display name." },
+        "participantIds": { "type": "array", "description": "Two participant UIDs." },
+        "callType": { "type": "string", "enum": ["AUDIO", "VIDEO"], "description": "Voice or video call." },
+        "status": { "type": "string", "enum": ["RINGING", "ACTIVE", "ENDED", "DECLINED", "MISSED"], "description": "Call lifecycle state." },
+        "offerSdp": { "type": "string", "description": "WebRTC SDP offer." },
+        "answerSdp": { "type": "string", "description": "WebRTC SDP answer." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["callerUid", "callerName", "callerWaslaId", "calleeUid", "calleeName", "participantIds", "callType", "status", "offerSdp", "answerSdp", "createdAt", "updatedAt"]
+    },
+    "IceCandidateRecord": {
+      "title": "IceCandidateRecord",
+      "description": "WebRTC ICE candidate exchanged for a WaslaCall session.",
+      "type": "object",
+      "properties": {
+        "senderUid": { "type": "string", "description": "Sender Firebase Auth UID." },
+        "participantIds": { "type": "array", "description": "Denormalized participant UIDs from parent call." },
+        "sdpMid": { "type": "string", "description": "Media stream ID." },
+        "sdpMLineIndex": { "type": "integer", "description": "Media line index." },
+        "sdp": { "type": "string", "description": "ICE candidate SDP string." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp." }
+      },
+      "required": ["senderUid", "participantIds", "sdpMid", "sdpMLineIndex", "sdp", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private user profile, 30-day Wasla ID rotation state, and theme settings."
+    },
+    "/user_cards/{userId}": {
+      "schema": { "$ref": "#/entities/UserCard" },
+      "description": "Public non-PII profile cards keyed by UID for live Wasla ID lookup."
+    },
+    "/wasla_directory/{waslaId}": {
+      "schema": { "$ref": "#/entities/WaslaDirectoryEntry" },
+      "description": "Searchable directory keyed by Wasla ID supporting ID and name search."
+    },
+    "/wasla_bots/{botId}": {
+      "schema": { "$ref": "#/entities/WaslaBot" },
+      "description": "Searchable directory of AI bots created with وصلة AI, each having an ID ending in 'بوت وصلة'."
+    },
+    "/users/{userId}/friends/{friendUid}": {
+      "schema": { "$ref": "#/entities/FriendRecord" },
+      "description": "User's saved Wasla friends list with custom nicknames."
+    },
+    "/users/{userId}/saved_bots/{botId}": {
+      "schema": { "$ref": "#/entities/SavedWaslaBot" },
+      "description": "User's saved Wasla AI bots displayed on Home."
+    },
+    "/chats/{chatId}": {
+      "schema": { "$ref": "#/entities/OnlineChat" },
+      "description": "1-on-1 cloud chat rooms."
+    },
+    "/chats/{chatId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/OnlineMessage" },
+      "description": "Messages within a 1-on-1 cloud chat room."
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "#/entities/WaslaStatus" },
+      "description": "24-hour user statuses shared with contacts."
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "#/entities/WaslaCall" },
+      "description": "Real-time voice and video call signaling documents."
+    },
+    "/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/IceCandidateRecord" },
+      "description": "WebRTC ICE candidates for an active call."
+    }
+  }
+}

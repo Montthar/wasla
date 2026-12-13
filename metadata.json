@@ -1,0 +1,8 @@
+{
+  "name": "Remix رسائل بلوتوث",
+  "description": "تطبيق مراسلة فورية محلي عبر البلوتوث دون الحاجة للإنترنت",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

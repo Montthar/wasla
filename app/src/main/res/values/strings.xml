@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">وصلة</string>
+
+    <!-- Navigation -->
+    <string name="nav_chats">المحادثات</string>
+    <string name="nav_discover">الأصدقاء والرادار</string>
+    <string name="nav_ai">وصلة AI</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Auth -->
+    <string name="auth_welcome_title">أهلاً بك في وصلة</string>
+    <string name="auth_welcome_subtitle">مراسلة سحابية عبر معرّف Wasla ID، تواصل مباشر عبر البلوتوث دون إنترنت، ومساعد ذكاء اصطناعي مدمج.</string>
+    <string name="auth_google_signin">تسجيل الدخول بحساب Google</string>
+    <string name="auth_signing_in">جاري تسجيل الدخول…</string>
+    <string name="auth_sign_out">تسجيل الخروج</string>
+
+    <!-- Wasla Cloud & Friends -->
+    <string name="your_wasla_id">معرّف وصلة الخاص بك</string>
+    <string name="copy_wasla_id">نسخ المعرّف</string>
+    <string name="wasla_id_copied">تم نسخ معرّف وصلة</string>
+    <string name="wasla_id_rotation_days">يتغيّر تلقائياً كل 30 يوماً ولا يتكرر • متبقي %1$d يوم</string>
+    <string name="wasla_id_rotation_due">يتجدد معرّف وصلة الآن تلقائياً</string>
+    <string name="search_friend_title">البحث في الشبكة بالمعرّف أو الاسم</string>
+    <string name="search_friend_hint">أدخل WSL-XXXXXX أو اسم أي شخص…</string>
+    <string name="search_action">بحث</string>
+    <string name="add_and_chat">مراسلة وحفظ</string>
+    <string name="save_to_home_action">حفظ في الرئيسية</string>
+    <string name="friend_saved_to_home">تم الحفظ في الشاشة الرئيسية</string>
+    <string name="friend_not_found">لم يتم العثور على مستخدم بهذا الاسم أو المعرّف</string>
+    <string name="saved_friends_section">أصدقاء وصلة المحفوظون</string>
+    <string name="cloud_chats_section">جهات الاتصال والمحادثات السحابية</string>
+    <string name="bluetooth_chats_section">محادثات البلوتوث المباشرة</string>
+    <string name="online_badge">سحابي • اضغط لعرض الصفحة</string>
+    <string name="online_chat_placeholder">اكتب رسالة إلى صديقك…</string>
+    <string name="no_messages_yet">ابدأ المحادثة بإرسال أول رسالة</string>
+    <string name="quick_add_wasla_id">إضافة صديق بالـ ID أو الاسم</string>
+
+    <!-- Friend Profile & Custom Nickname -->
+    <string name="friend_profile_title">صفحة المستخدم</string>
+    <string name="view_profile_action">عرض الصفحة والـ ID</string>
+    <string name="friend_wasla_id_label">معرّف Wasla ID الحالي</string>
+    <string name="wasla_id_live_badge">معرّف نشط على الشبكة (يتجدد كل 30 يوماً)</string>
+    <string name="custom_alias_action">تسمية كما تريد</string>
+    <string name="custom_alias_dialog_title">تسمية الصديق</string>
+    <string name="custom_alias_hint">اكتب الاسم الذي تريده أن يظهر لك</string>
+    <string name="custom_alias_original">الاسم الأصلي على الشبكة: %1$s</string>
+    <string name="custom_alias_updated">تم حفظ التسمية المخصصة</string>
+    <string name="open_chat_action">فتح المحادثة</string>
+    <string name="remove_from_home">إزالة من القائمة الرئيسية</string>
+
+    <!-- AI Assistant (وصلة AI) -->
+    <string name="ai_title">وصلة AI</string>
+    <string name="ai_subtitle">مدعوم بالذكاء الاصطناعي: محادثة ذكية، صناعة بوتات مخصصة، والبحث في دليل بوتات وصلة</string>
+    <string name="ai_input_placeholder">اسأل وصلة AI أو ارفق صورة لتحليلها…</string>
+    <string name="ai_thinking">يفكّر الآن…</string>
+    <string name="ai_clear_chat">محادثة جديدة</string>
+    <string name="ai_attach_image">إرفاق صورة للتحليل</string>
+    <string name="ai_image_attached">صورة مرفقة للتحليل الذكي</string>
+    <string name="ai_tools_title">أدوات الذكاء الاصطناعي في المحادثة</string>
+    <string name="ai_smart_replies">اقتراح ردود ذكية</string>
+    <string name="ai_summarize_chat">تلخيص المحادثة</string>
+    <string name="ai_polish_draft">تحسين مسوّدة رسالتي</string>
+    <string name="ai_translate_draft">ترجمة مسوّدتي للإنجليزية</string>
+    <string name="ai_use_text">استخدام في الرسالة</string>
+    <string name="ai_home_banner_title">وصلة AI • المحادثة وصانع البوتات</string>
+    <string name="ai_home_banner_desc">أنشئ بوتاً بالذكاء الاصطناعي بأيدي ينتهي بـ «بوت وصلة» أو ابحث في البوتات</string>
+
+    <!-- Wasla AI Bot Builder & Directory -->
+    <string name="ai_tab_chat">المحادثة الذكية</string>
+    <string name="ai_tab_builder">صناعة بوت AI</string>
+    <string name="ai_tab_bots_search">بحث البوتات</string>
+    <string name="bot_studio_title">صانع البوتات عبر وصلة AI</string>
+    <string name="bot_studio_desc">اكتب فكرة البوت الذي تريده، وسيقوم وصلة AI ببناء شخصيته وتعليماته ومنحه معرّفاً ينتهي بـ «بوت وصلة» ونشره في قسم البحث.</string>
+    <string name="bot_idea_label">فكرة البوت أو وظيفته</string>
+    <string name="bot_idea_hint">مثال: بوت معلم لغة إنجليزية يصحح جملي بأسلوب مشجع…</string>
+    <string name="bot_preferred_name_label">اسم البوت (اختياري)</string>
+    <string name="bot_preferred_name_hint">اتركه فارغاً ليقترح وصلة AI اسماً مميزاً</string>
+    <string name="bot_generate_action">أنشئ البوت بـ وصلة AI</string>
+    <string name="bot_generating">جاري تصميم البوت عبر وصلة AI…</string>
+    <string name="bot_preview_title">معاينة وتعديل البوت قبل النشر</string>
+    <string name="bot_name_field">اسم البوت</string>
+    <string name="bot_handle_field">معرّف البوت (ينتهي دائماً بـ بوت وصلة)</string>
+    <string name="bot_id_preview_label">المعرّف النهائي: %1$s</string>
+    <string name="bot_category_field">التصنيف</string>
+    <string name="bot_bio_field">الوصف المختصر</string>
+    <string name="bot_prompt_field">تعليمات وشخصية البوت</string>
+    <string name="bot_welcome_field">رسالة الترحيب</string>
+    <string name="bot_publish_action">نشر في قسم البحث وحفظه</string>
+    <string name="bot_publishing">جاري النشر في دليل بوتات وصلة…</string>
+    <string name="bot_published_success">تم نشر البوت بمعرّف %1$s وإضافته لقسم البحث والرئيسية!</string>
+    <string name="bot_open_chat_action">محادثة البوت</string>
+    <string name="bots_search_section_title">قسم البحث للبوتات</string>
+    <string name="bots_search_hint">ابحث باسم البوت أو التخصص أو المعرّف (…بوت وصلة)</string>
+    <string name="bots_browse_all">عرض أحدث البوتات</string>
+    <string name="bots_not_found">لا توجد بوتات مطابقة حالياً. جرّب صناعة أول بوت لك من تبويب «صناعة بوت AI»!</string>
+    <string name="bot_save_home">حفظ بالرئيسية</string>
+    <string name="bot_saved_badge">محفوظ</string>
+    <string name="bot_id_copied">تم نسخ معرّف البوت</string>
+    <string name="saved_bots_home_section">بوتات وصلة AI المحفوظة</string>
+    <string name="bot_chat_placeholder">تحدّث مع البوت…</string>
+    <string name="bot_creator_label">صُنع بواسطة %1$s</string>
+
+    <!-- Theme Selector -->
+    <string name="theme_section">مكتبة الثيمات والمظهر</string>
+    <string name="theme_section_desc">اختر من بين 10 ثيمات متنوعة تناسب ذوقك (فاتح وداكن)</string>
+    <string name="theme_badge_dark">داكن</string>
+    <string name="theme_badge_light">فاتح</string>
+    <string name="theme_light">النور الكلاسيكي</string>
+    <string name="theme_dark">منتصف الليل</string>
+    <string name="theme_green">واحة وصلة</string>
+    <string name="theme_forest_dark">أدغال الزمرد</string>
+    <string name="theme_royal_violet">الأرجواني الملكي</string>
+    <string name="theme_cyber_neon">سايبر نيون</string>
+    <string name="theme_sunset_coral">غروب المرجان</string>
+    <string name="theme_gold_sand">الرمال الذهبية</string>
+    <string name="theme_crimson_night">الياقوت الليلي</string>
+    <string name="theme_ocean_breeze">نسيم المحيط</string>
+
+    <!-- Bluetooth Status & Permissions -->
+    <string name="status_listening">متاح للاستقبال عبر البلوتوث</string>
+    <string name="status_not_listening">وضع الاستقبال متوقف</string>
+    <string name="status_bt_off">البلوتوث مغلق</string>
+    <string name="status_bt_unsupported">الجهاز لا يدعم البلوتوث</string>
+    <string name="status_connected_to">متصل مع %1$s</string>
+    <string name="status_connecting">جاري الاتصال…</string>
+    <string name="status_disconnected">غير متصل</string>
+    <string name="status_typing">يكتب الآن…</string>
+
+    <!-- Permission Banners & Buttons -->
+    <string name="permission_title">أذونات البلوتوث مطلوبة</string>
+    <string name="permission_desc">للبحث عن الأجهزة القريبة والتواصل معها مباشرة دون إنترنت، يرجى منح أذونات البلوتوث.</string>
+    <string name="permission_grant_btn">منح الأذونات</string>
+    <string name="bt_enable_btn">تشغيل البلوتوث</string>
+    <string name="bt_discoverable_btn">إظهار جهازي (5 دقائق)</string>
+
+    <!-- Chats Screen -->
+    <string name="chats_title">محادثات وصلة</string>
+    <string name="chats_empty_title">لا توجد محادثات بعد</string>
+    <string name="chats_empty_desc">أضف صديقاً عبر معرّف Wasla ID أو ابحث بالاسم بالشبكة لحفظه في الشاشة الرئيسية وبدء المراسلة، أو تواصل عبر البلوتوث.</string>
+    <string name="chats_empty_cta">إضافة صديق أو بحث بالشبكة</string>
+    <string name="active_connection_open">فتح المحادثة</string>
+    <string name="unread_count_desc">%1$d رسائل غير مقروءة</string>
+    <string name="delete_chat">حذف المحادثة</string>
+    <string name="rename_peer">تغيير الاسم المستعار</string>
+
+    <!-- Discover Screen -->
+    <string name="discover_title">الأصدقاء والبلوتوث</string>
+    <string name="scan_start">بدء البحث</string>
+    <string name="scan_stop">إيقاف البحث</string>
+    <string name="scanning_active">جاري مسح الأجهزة القريبة…</string>
+    <string name="paired_devices_section">الأجهزة المقترنة</string>
+    <string name="nearby_devices_section">الأجهزة القريبة المكتشفة</string>
+    <string name="no_paired_devices">لا توجد أجهزة مقترنة حالياً</string>
+    <string name="no_nearby_devices">اضغط «بدء البحث» للعثور على الأجهزة القريبة التي تشغّل البلوتوث</string>
+    <string name="connect_action">اتصال</string>
+    <string name="connected_badge">متصل</string>
+    <string name="paired_badge">مقترن</string>
+    <string name="listen_toggle_label">استقبال اتصالات البلوتوث الواردة</string>
+    <string name="how_to_pair_hint">للتواصل دون إنترنت: ثبّت وصلة على الهاتفين، فعّل البلوتوث ووضع الاستقبال، ثم اضغط على اسم الجهاز.</string>
+
+    <!-- Chat Screen -->
+    <string name="message_placeholder">اكتب رسالة عبر البلوتوث…</string>
+    <string name="send_message">إرسال</string>
+    <string name="attach_photo">إرسال صورة</string>
+    <string name="reconnect_btn">إعادة الاتصال</string>
+    <string name="disconnect_btn">قطع الاتصال</string>
+    <string name="back_cd">رجوع</string>
+    <string name="retry_send">إعادة الإرسال</string>
+    <string name="chat_photo_label">صورة مرسلة عبر البلوتوث</string>
+    <string name="chat_disconnected_banner">الاتصال غير نشط حالياً. يمكنك إعادة الاتصال عندما يكون الجهاز الآخر قريباً.</string>
+    <string name="rename_dialog_title">تسمية الجهاز</string>
+    <string name="rename_dialog_hint">الاسم المخصص</string>
+    <string name="save">حفظ</string>
+    <string name="cancel">إلغاء</string>
+
+    <!-- Settings Screen -->
+    <string name="settings_title">الإعدادات</string>
+    <string name="profile_section">حسابك وهويتك</string>
+    <string name="nickname_label">الاسم الظاهر للأصدقاء والأجهزة</string>
+    <string name="nickname_default">جهازي</string>
+    <string name="adapter_section">البلوتوث والاتصال المباشر</string>
+    <string name="permissions_section">الأذونات والصلاحيات</string>
+    <string name="data_section">سجل البلوتوث المحلي</string>
+    <string name="clear_all_chats">مسح سجل البلوتوث المحلي</string>
+    <string name="clear_all_confirm_title">مسح السجل المحلي؟</string>
+    <string name="clear_all_confirm_body">سيتم حذف جميع محادثات البلوتوث المحفوظة على هذا الجهاز نهائياً.</string>
+    <string name="confirm_delete">حذف الكل</string>
+    <string name="protocol_info_title">بروتوكول وصلة</string>
+    <string name="protocol_info_desc">يجمع تطبيق وصلة بين المراسلة السحابية الفورية عبر Firestore، والمراسلة المباشرة دون إنترنت عبر Bluetooth Classic (RFCOMM)، ومساعد الذكاء الاصطناعي عبر Firebase AI Logic.</string>
+    <string name="open_bt_settings">إعدادات البلوتوث في النظام</string>
+
+    <!-- Modern Chat Actions & Sync -->
+    <string name="msg_action_reply">رد على الرسالة</string>
+    <string name="msg_action_copy">نسخ النص</string>
+    <string name="msg_action_copied">تم نسخ الرسالة</string>
+    <string name="msg_delete_for_me">حذف لديّ فقط</string>
+    <string name="msg_delete_for_everyone">حذف لدى الجميع</string>
+    <string name="msg_deleted_placeholder">تم حذف هذه الرسالة</string>
+    <string name="msg_replying_to">الرد على %1$s</string>
+    <string name="msg_long_press_hint">اضغط مطولاً على أي رسالة للرد أو التفاعل أو الحذف</string>
+    <string name="sync_now">مزامنة الآن</string>
+    <string name="sync_in_progress">جاري مزامنة الرسائل المحفوظة…</string>
+    <string name="sync_completed">تم حفظ ومزامنة %1$d محادثات (%2$d رسالة)</string>
+    <string name="sync_offline_notice">الرسائل محفوظة محلياً وستُزامن عند عودة الإنترنت</string>
+    <string name="sync_section_title">الحفظ والمزامنة السحابية</string>
+    <string name="sync_section_desc">تُحفظ محادثات وصلة السحابية في حسابك وتُزامن تلقائياً عند تسجيل الخروج والعودة، كما يبقى سجل البلوتوث محفوظاً على جهازك.</string>
+    <string name="auth_providers_note">تسجيل الدخول عبر Google يربط حسابك بمزامنة سحابية تلقائية. لإضافة البريد الإلكتروني وكلمة المرور أو الهاتف، فعّلها من لوحة Firebase Console.</string>
+
+    <!-- Statuses (الحالات) -->
+    <string name="statuses_section_title">الحالات</string>
+    <string name="status_my_status">حالتي</string>
+    <string name="status_add_cta">أضف حالة جديدة</string>
+    <string name="status_create_title">نشر حالة جديدة (24 ساعة)</string>
+    <string name="status_type_text">حالة نصية</string>
+    <string name="status_type_photo">حالة صورة</string>
+    <string name="status_text_hint">اكتب حالتك ليراها أصدقاؤك…</string>
+    <string name="status_caption_hint">أضف تعليقاً على الصورة (اختياري)…</string>
+    <string name="status_pick_photo">اختيار صورة من المعرض</string>
+    <string name="status_publish_btn">نشر الحالة</string>
+    <string name="status_views_count">المشاهدات: %1$d</string>
+    <string name="status_delete">حذف الحالة</string>
+    <string name="status_reply_hint">رد على الحالة…</string>
+    <string name="status_reply_prefix">رد على حالتك: %1$s</string>
+    <string name="status_pause_hint">اضغط مطولاً للإيقاف المؤقت</string>
+
+    <!-- File & Voice Attachments -->
+    <string name="attach_file">إرسال ملف</string>
+    <string name="voice_record_cd">تسجيل رسالة صوتية</string>
+    <string name="voice_recording_label">جاري التسجيل…</string>
+    <string name="voice_send_cd">إرسال التسجيل الصوتي</string>
+    <string name="voice_cancel_cd">إلغاء التسجيل</string>
+    <string name="voice_note_label">رسالة صوتية</string>
+    <string name="voice_play_cd">تشغيل التسجيل</string>
+    <string name="voice_pause_cd">إيقاف مؤقت</string>
+    <string name="voice_permission_needed">يلزم منح إذن الميكروفون لتسجيل الرسائل الصوتية</string>
+    <string name="file_open_hint">اضغط لفتح الملف</string>
+
+    <!-- Voice & Video Calls -->
+    <string name="call_voice_cd">مكالمة صوتية</string>
+    <string name="call_video_cd">مكالمة فيديو</string>
+    <string name="call_voice_action">مكالمة صوتية</string>
+    <string name="call_video_action">مكالمة فيديو</string>
+    <string name="call_incoming_voice">مكالمة صوتية واردة</string>
+    <string name="call_incoming_video">مكالمة فيديو واردة</string>
+    <string name="call_accept">قبول</string>
+    <string name="call_decline">رفض</string>
+    <string name="call_hangup_cd">إنهاء المكالمة</string>
+    <string name="call_mute_cd">كتم الميكروفون</string>
+    <string name="call_speaker_cd">مكبر الصوت</string>
+    <string name="call_camera_cd">تشغيل أو إيقاف الكاميرا</string>
+    <string name="call_switch_camera_cd">تبديل الكاميرا</string>
+    <string name="call_permissions_needed">يلزم منح أذونات الميكروفون والكاميرا لإجراء المكالمة</string>
+</resources>
